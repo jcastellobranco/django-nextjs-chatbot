@@ -273,7 +273,7 @@ docker-compose up --build
 | **Frontend** | http://localhost:3000 | - | Main user interface |
 | **Backend API** | http://localhost:8000 | - | REST API endpoints |
 | **Admin Panel** | http://localhost:8000/chatbot-admin/ | admin / admin123 | Django admin dashboard |
-| **PostgreSQL** | localhost:5433 | chatbot_user / chatbot_pass | Database access |
+| **PostgreSQL** | localhost:5433 | chatbot_user / DB_PASSWORD from .env | Database access |
 | **Redis** | localhost:6380 | - | Cache & broker |
 
 **⚠️ Security Notice:** Default passwords are for development only! See [SYSTEM_SETUP.md](./SYSTEM_SETUP.md) for production security configuration.

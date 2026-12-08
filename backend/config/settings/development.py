@@ -43,7 +43,7 @@ DATABASES = {
         "ENGINE": "django.db.backends.postgresql",
         "NAME": config("DB_NAME", default="chatbotdb"),
         "USER": config("DB_USER", default="chatbot_user"),
-        "PASSWORD": config("DB_PASSWORD", default="chatbot_pass"),
+        "PASSWORD": config("DB_PASSWORD", default=""),  # no default: set it in .env
         "HOST": config("DB_HOST", default="localhost"),
         "PORT": config("DB_PORT", default="5432"),
         "OPTIONS": {
