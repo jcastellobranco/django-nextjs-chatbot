@@ -6,8 +6,7 @@ from django.db import models
 from django.conf import settings
 from django.utils.translation import gettext_lazy as _
 from core.models import TimestampedModel
-from cryptography.fernet import Fernet
-from django.conf import settings as django_settings
+from chatbot.encryption import get_api_key_fernet
 import os
 
 
@@ -133,37 +132,17 @@ class UserAPIKey(TimestampedModel):
     def __str__(self):
         return f"{self.user.email} - {self.provider} ({self.key_name})"
 
-    @staticmethod
-    def get_encryption_key():
-        """Get or create encryption key."""
-        # In production, store this in environment variable or secrets manager
-        key = getattr(django_settings, "API_KEY_ENCRYPTION_KEY", None)
-
-        if not key:
-            # Generate a key (do this once and save it)
-            key = Fernet.generate_key()
-            # In production: save this key securely!
-
-        return key
-
     def encrypt_api_key(self, api_key):
-        """Encrypt API key before storage."""
-        encryption_key = self.get_encryption_key()
-        fernet = Fernet(encryption_key)
-
+        """Encrypt API key before storage with the configured stable key."""
         # Store first few chars as prefix
         self.key_prefix = api_key[:8] if len(api_key) >= 8 else api_key[:4]
 
-        # Encrypt the full key
-        self.encrypted_key = fernet.encrypt(api_key.encode())
+        self.encrypted_key = get_api_key_fernet().encrypt(api_key.encode())
 
     def decrypt_api_key(self):
-        """Decrypt API key for use."""
-        encryption_key = self.get_encryption_key()
-        fernet = Fernet(encryption_key)
-
-        decrypted = fernet.decrypt(self.encrypted_key)
-        return decrypted.decode()
+        """Decrypt API key for use (any configured key may have encrypted it)."""
+        # BinaryField values come back from the database as memoryview.
+        return get_api_key_fernet().decrypt(bytes(self.encrypted_key)).decode()
 
     def validate_key(self):
         """

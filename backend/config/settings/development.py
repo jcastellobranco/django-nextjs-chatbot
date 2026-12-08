@@ -98,10 +98,13 @@ ALLOWED_HOSTS = [
 ADMIN_URL = config("DJANGO_ADMIN_URL", default="chatbot-admin/")
 
 # SECURITY WARNING: keep the secret key used in production secret!
-SECRET_KEY = config(
-    "DJANGO_SECRET_KEY",
-    "django-insecure-p!1w7j+^j5v8y-@$_9j*8mr-)l#$u=08=c)!=(b1dleci18$7+",
-)
+# No hardcoded fallback: a default key is public the moment it is committed.
+# SECRET_KEY is the documented name; DJANGO_SECRET_KEY is still accepted.
+SECRET_KEY = config("SECRET_KEY", default="") or config("DJANGO_SECRET_KEY", default="")
+if not SECRET_KEY:
+    from django.core.exceptions import ImproperlyConfigured
+
+    raise ImproperlyConfigured("Set SECRET_KEY in the environment (see .env.example).")
 
 # Password validation
 AUTH_PASSWORD_VALIDATORS = [

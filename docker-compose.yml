@@ -35,7 +35,8 @@ services:
     environment:
       - DEBUG=1
       - DJANGO_SETTINGS_MODULE=config.settings.development
-      - SECRET_KEY=dev-secret-key-change-in-production
+      - SECRET_KEY=${SECRET_KEY:-${DJANGO_SECRET_KEY:-}}
+      - API_KEY_ENCRYPTION_KEY=${API_KEY_ENCRYPTION_KEY:-}
       - DATABASE_URL=postgresql://chatbot_user:chatbot_pass@db:5432/chatbot_db
       - PGVECTOR_CONNECTION_STRING=postgresql://chatbot_user:chatbot_pass@db:5432/chatbot_db
       - PG_CHECKPOINT_URI=postgresql://chatbot_user:chatbot_pass@db:5432/chatbot_db
@@ -137,7 +138,8 @@ services:
     environment:
       - DEBUG=1
       - DJANGO_SETTINGS_MODULE=config.settings.development
-      - SECRET_KEY=dev-secret-key-change-in-production
+      - SECRET_KEY=${SECRET_KEY:-${DJANGO_SECRET_KEY:-}}
+      - API_KEY_ENCRYPTION_KEY=${API_KEY_ENCRYPTION_KEY:-}
       - DATABASE_URL=postgresql://chatbot_user:chatbot_pass@db:5432/chatbot_db
       - PGVECTOR_CONNECTION_STRING=postgresql://chatbot_user:chatbot_pass@db:5432/chatbot_db
       - PG_CHECKPOINT_URI=postgresql://chatbot_user:chatbot_pass@db:5432/chatbot_db
@@ -187,7 +189,8 @@ services:
     environment:
       - DEBUG=1
       - DJANGO_SETTINGS_MODULE=config.settings.development
-      - SECRET_KEY=dev-secret-key-change-in-production
+      - SECRET_KEY=${SECRET_KEY:-${DJANGO_SECRET_KEY:-}}
+      - API_KEY_ENCRYPTION_KEY=${API_KEY_ENCRYPTION_KEY:-}
       - DATABASE_URL=postgresql://chatbot_user:chatbot_pass@db:5432/chatbot_db
       - PGVECTOR_CONNECTION_STRING=postgresql://chatbot_user:chatbot_pass@db:5432/chatbot_db
       - PG_CHECKPOINT_URI=postgresql://chatbot_user:chatbot_pass@db:5432/chatbot_db
