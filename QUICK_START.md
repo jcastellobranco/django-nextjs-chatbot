@@ -45,7 +45,7 @@ When you run `./start.sh`, the system automatically:
 | **Frontend** | http://localhost:3000 | - |
 | **Backend API** | http://localhost:8000 | - |
 | **Django Admin** | http://localhost:8000/chatbot-admin/ | `admin` / `admin123` |
-| **PostgreSQL** | localhost:5433 | `chatbot_user` / `chatbot_pass` |
+| **PostgreSQL** | localhost:5433 | `chatbot_user` / `DB_PASSWORD` from `.env` |
 | **Redis** | localhost:6380 | - |
 
 ---

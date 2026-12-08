@@ -120,7 +120,7 @@ The system automatically creates a Django superuser on first startup:
 - `OPENAI_API_KEY` - Your OpenAI API key (required for AI features)
 - `DB_NAME` - Database name (default: chatbot_db)
 - `DB_USER` - Database user (default: chatbot_user)
-- `DB_PASSWORD` - Database password (default: chatbot_pass)
+- `DB_PASSWORD` - Database password (required, no default; set it in .env)
 
 ### Optional
 - `TAVILY_API_KEY` - For web search capabilities
@@ -147,7 +147,7 @@ The system automatically creates a Django superuser on first startup:
 Connect from your host machine:
 ```bash
 psql -h localhost -p 5433 -U chatbot_user -d chatbot_db
-# Password: chatbot_pass
+# Password: the DB_PASSWORD from your .env
 ```
 
 Or using database tools (DBeaver, pgAdmin):
@@ -155,7 +155,7 @@ Or using database tools (DBeaver, pgAdmin):
 - Port: 5433
 - Database: chatbot_db
 - Username: chatbot_user
-- Password: chatbot_pass
+- Password: the DB_PASSWORD from your .env
 
 ### Redis Cache
 ```bash

@@ -95,9 +95,9 @@ AUTH_PASSWORD_VALIDATORS = [
 
 AUTH_USER_MODEL = "accounts.CustomUser"
 
-MASTER_ENCRYPTION_KEY = config(
-    "MASTER_ENCRYPTION_KEY", default="434567gfdvtr4563534145"
-)
+# Fernet key(s) for user API keys stored in the database, comma-separated
+# (newest first). Required: see apps/chatbot/encryption.py and .env.example.
+API_KEY_ENCRYPTION_KEY = config("API_KEY_ENCRYPTION_KEY", default="")
 # Current version of the encryption key
 ENCRYPTION_KEY_VERSION = 1
 

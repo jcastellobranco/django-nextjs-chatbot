@@ -12,29 +12,21 @@ while ! nc -z $DB_HOST $DB_PORT; do
 done
 echo "✅ PostgreSQL is ready!"
 
-# Create migrations if they don't exist
-echo "🔧 Creating migrations..."
-python manage.py makemigrations --noinput || echo "ℹ️  No new migrations to create"
+# Migrations are committed to the repo and only applied here.
+# Create new migrations during development and commit them; never at container start.
 
 # Run migrations
 echo "📦 Running database migrations..."
 python manage.py migrate --noinput
 
-# Create superuser if it doesn't exist
-echo "👤 Checking for superuser..."
-python manage.py shell << END
-from django.contrib.auth import get_user_model
-User = get_user_model()
-if not User.objects.filter(username='admin').exists():
-    User.objects.create_superuser(
-        username='admin',
-        email='admin@aparsoft.com',
-        password='admin123'
-    )
-    print('✅ Superuser created: admin / admin123')
-else:
-    print('ℹ️  Superuser already exists')
-END
+# Optional superuser: created only when all three variables are provided
+# (never with built-in credentials). Uses Django's DJANGO_SUPERUSER_* support.
+if [ -n "${DJANGO_SUPERUSER_EMAIL:-}" ] && [ -n "${DJANGO_SUPERUSER_USERNAME:-}" ] && [ -n "${DJANGO_SUPERUSER_PASSWORD:-}" ]; then
+  echo "👤 Ensuring superuser ${DJANGO_SUPERUSER_EMAIL} exists..."
+  python manage.py createsuperuser --noinput || echo "ℹ️  createsuperuser did not create a user (it may already exist; see the message above)"
+else
+  echo "ℹ️  No DJANGO_SUPERUSER_* variables set; skipping superuser creation"
+fi
 
 # Collect static files (without input)
 echo "📁 Collecting static files..."
@@ -42,11 +34,7 @@ python manage.py collectstatic --noinput --clear || echo "⚠️  Static files c
 
 echo "🎉 Setup complete! Starting Django server..."
 echo ""
-echo "━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━"
 echo "  Django Admin: http://localhost:8000/chatbot-admin/"
-echo "  Username: admin"
-echo "  Password: admin123"
-echo "━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━"
 echo ""
 
 # Execute the main command (from Dockerfile CMD or docker-compose command)

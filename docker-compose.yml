@@ -8,9 +8,9 @@ services:
     environment:
       POSTGRES_DB: chatbot_db
       POSTGRES_USER: chatbot_user
-      POSTGRES_PASSWORD: chatbot_pass
+      POSTGRES_PASSWORD: ${DB_PASSWORD:?Set DB_PASSWORD in .env (see .env.example)}
     ports:
-      - "5433:5432"  # Host:Container - avoiding conflict with local PostgreSQL
+      - "127.0.0.1:5433:5432"  # Host:Container - avoiding conflict with local PostgreSQL
     networks:
       - chatbot-network
     healthcheck:
@@ -31,17 +31,18 @@ services:
       - static_volume:/app/staticfiles
       - media_volume:/app/media
     ports:
-      - "8000:8000"
+      - "127.0.0.1:8000:8000"
     environment:
       - DEBUG=1
       - DJANGO_SETTINGS_MODULE=config.settings.development
-      - SECRET_KEY=dev-secret-key-change-in-production
-      - DATABASE_URL=postgresql://chatbot_user:chatbot_pass@db:5432/chatbot_db
-      - PGVECTOR_CONNECTION_STRING=postgresql://chatbot_user:chatbot_pass@db:5432/chatbot_db
-      - PG_CHECKPOINT_URI=postgresql://chatbot_user:chatbot_pass@db:5432/chatbot_db
+      - SECRET_KEY=${SECRET_KEY:-${DJANGO_SECRET_KEY:-}}
+      - API_KEY_ENCRYPTION_KEY=${API_KEY_ENCRYPTION_KEY:-}
+      - DATABASE_URL=postgresql://chatbot_user:${DB_PASSWORD}@db:5432/chatbot_db
+      - PGVECTOR_CONNECTION_STRING=postgresql://chatbot_user:${DB_PASSWORD}@db:5432/chatbot_db
+      - PG_CHECKPOINT_URI=postgresql://chatbot_user:${DB_PASSWORD}@db:5432/chatbot_db
       - DB_NAME=chatbot_db
       - DB_USER=chatbot_user
-      - DB_PASSWORD=chatbot_pass
+      - DB_PASSWORD=${DB_PASSWORD}
       - DB_HOST=db
       - DB_PORT=5432
       - ALLOWED_HOSTS=localhost,127.0.0.1,backend
@@ -86,7 +87,7 @@ services:
       - /app/node_modules
       - /app/.next
     ports:
-      - "3000:3000"
+      - "127.0.0.1:3000:3000"
     environment:
       - NODE_ENV=development
       - NEXT_PUBLIC_API_URL=http://localhost:8000
@@ -113,7 +114,7 @@ services:
     image: redis:7-alpine
     container_name: chatbot-redis
     ports:
-      - "6380:6379"  # Host:Container - avoiding conflict with local Redis
+      - "127.0.0.1:6380:6379"  # Host:Container - avoiding conflict with local Redis
     volumes:
       - redis_data:/data
     networks:
@@ -137,13 +138,14 @@ services:
     environment:
       - DEBUG=1
       - DJANGO_SETTINGS_MODULE=config.settings.development
-      - SECRET_KEY=dev-secret-key-change-in-production
-      - DATABASE_URL=postgresql://chatbot_user:chatbot_pass@db:5432/chatbot_db
-      - PGVECTOR_CONNECTION_STRING=postgresql://chatbot_user:chatbot_pass@db:5432/chatbot_db
-      - PG_CHECKPOINT_URI=postgresql://chatbot_user:chatbot_pass@db:5432/chatbot_db
+      - SECRET_KEY=${SECRET_KEY:-${DJANGO_SECRET_KEY:-}}
+      - API_KEY_ENCRYPTION_KEY=${API_KEY_ENCRYPTION_KEY:-}
+      - DATABASE_URL=postgresql://chatbot_user:${DB_PASSWORD}@db:5432/chatbot_db
+      - PGVECTOR_CONNECTION_STRING=postgresql://chatbot_user:${DB_PASSWORD}@db:5432/chatbot_db
+      - PG_CHECKPOINT_URI=postgresql://chatbot_user:${DB_PASSWORD}@db:5432/chatbot_db
       - DB_NAME=chatbot_db
       - DB_USER=chatbot_user
-      - DB_PASSWORD=chatbot_pass
+      - DB_PASSWORD=${DB_PASSWORD}
       - DB_HOST=db
       - DB_PORT=5432
       - REDIS_URL=redis://redis:6379/0
@@ -187,13 +189,14 @@ services:
     environment:
       - DEBUG=1
       - DJANGO_SETTINGS_MODULE=config.settings.development
-      - SECRET_KEY=dev-secret-key-change-in-production
-      - DATABASE_URL=postgresql://chatbot_user:chatbot_pass@db:5432/chatbot_db
-      - PGVECTOR_CONNECTION_STRING=postgresql://chatbot_user:chatbot_pass@db:5432/chatbot_db
-      - PG_CHECKPOINT_URI=postgresql://chatbot_user:chatbot_pass@db:5432/chatbot_db
+      - SECRET_KEY=${SECRET_KEY:-${DJANGO_SECRET_KEY:-}}
+      - API_KEY_ENCRYPTION_KEY=${API_KEY_ENCRYPTION_KEY:-}
+      - DATABASE_URL=postgresql://chatbot_user:${DB_PASSWORD}@db:5432/chatbot_db
+      - PGVECTOR_CONNECTION_STRING=postgresql://chatbot_user:${DB_PASSWORD}@db:5432/chatbot_db
+      - PG_CHECKPOINT_URI=postgresql://chatbot_user:${DB_PASSWORD}@db:5432/chatbot_db
       - DB_NAME=chatbot_db
       - DB_USER=chatbot_user
-      - DB_PASSWORD=chatbot_pass
+      - DB_PASSWORD=${DB_PASSWORD}
       - DB_HOST=db
       - DB_PORT=5432
       - REDIS_URL=redis://redis:6379/0
